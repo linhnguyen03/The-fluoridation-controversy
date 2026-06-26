@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluoridation Vocabulary — 20 Words</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0e1e30;
+  --paper:#f0f4f8;
+  --accent:#1a4e78;
+  --muted:#3a5870;
+  --border:#a8c0d8;
+  --card:#fff;
+  --success:#2d6a4f;
+  --error:#c0392b
+}
+body{font-family:'Source Sans 3',sans-serif;background:var(--paper);color:var(--ink);font-size:17px}
+h1,h2,h3{font-family:'Playfair Display',serif}
+#app{max-width:700px;margin:0 auto;padding:1.5rem 1rem}
+.header{text-align:center;margin-bottom:2rem;padding-bottom:1.5rem;border-bottom:2px solid var(--border)}
+.header-icon{font-size:42px;margin-bottom:6px}
+.header h1{font-size:27px;color:var(--ink);margin-bottom:4px}
+.header p{color:var(--muted);font-size:16px}
+.tabs{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:1.5rem}
+.tab{flex:1;padding:11px;font-size:15px;font-weight:600;background:transparent;border:none;cursor:pointer;color:var(--muted);font-family:'Source Sans 3',sans-serif;transition:all .2s}
+.tab.active{background:var(--ink);color:#fff}
+.search-bar input{width:100%;padding:10px 13px;border:1px solid var(--border);border-radius:6px;font-size:16px;background:var(--card);font-family:'Source Sans 3',sans-serif;color:var(--ink);margin-bottom:1rem}
+.word-list{display:flex;flex-direction:column;gap:8px}
+.word-entry{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;cursor:pointer;transition:border-color .15s}
+.word-entry:hover{border-color:var(--accent)}
+.word-header{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;gap:10px}
+.word-title{font-family:'Playfair Display',serif;font-size:19px;flex:1}
+.word-pos{font-size:12px;color:var(--accent);font-weight:600;text-transform:uppercase;background:#d8e8f5;padding:3px 9px;border-radius:4px;white-space:nowrap}
+.word-body{padding:0 16px 15px;border-top:1px solid var(--border);display:none}
+.word-body.open{display:block}
+.definition{font-size:16px;line-height:1.75;margin-top:11px}
+.vi-label{font-size:11px;font-weight:400;text-transform:uppercase;letter-spacing:.04em;color:#aaa;margin-top:8px;margin-bottom:1px}
+.vi-translation{font-size:13px;color:#aaa;line-height:1.6;font-style:normal}
+.example{font-size:15px;color:var(--muted);font-style:italic;margin-top:7px;padding-left:12px;border-left:2px solid var(--border)}
+.ox-link{display:inline-flex;align-items:center;gap:4px;font-size:14px;color:var(--accent);margin-top:9px;text-decoration:none}
+.ox-link:hover{text-decoration:underline}
+.fc-progress{font-size:15px;color:var(--muted);text-align:center;margin-bottom:12px}
+.fc-card{perspective:800px;height:260px;margin-bottom:1.5rem;cursor:pointer}
+.fc-inner{width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;position:relative}
+.fc-inner.flipped{transform:rotateY(180deg)}
+.fc-face{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;border:1px solid var(--border)}
+.fc-front{background:var(--ink);color:#fff}
+.fc-front h2{font-size:26px;color:#fff;text-align:center;line-height:1.3}
+.fc-front p{font-size:14px;color:rgba(255,255,255,.45);margin-top:8px}
+.fc-back{background:var(--card);transform:rotateY(180deg);overflow:hidden}
+.fc-back .pos{font-size:13px;color:var(--accent);font-weight:600;text-transform:uppercase;margin-bottom:6px}
+.fc-back .def{font-size:14px;color:var(--ink);text-align:center;line-height:1.65}
+.fc-back .vi{font-size:12px;color:#aaa;font-style:normal;text-align:center;margin-top:5px;line-height:1.5}
+.fc-nav{display:flex;gap:8px;justify-content:center}
+.fc-nav button{padding:10px 22px;border:1px solid var(--border);border-radius:6px;background:transparent;cursor:pointer;font-family:'Source Sans 3',sans-serif;font-size:15px;color:var(--ink)}
+.fc-nav button:hover{background:var(--border)}
+.fc-nav button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.shuffle-btn{display:block;margin:0 auto 1rem;padding:8px 18px;font-size:14px;border:1px solid var(--border);border-radius:6px;background:transparent;cursor:pointer;font-family:'Source Sans 3',sans-serif;color:var(--muted)}
+.shuffle-btn:hover{background:var(--border)}
+.quiz-meta{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);margin-bottom:1rem}
+.progress-bar{height:4px;background:var(--border);border-radius:2px;margin-bottom:1.5rem}
+.progress-fill{height:100%;background:var(--accent);transition:width .3s;border-radius:2px}
+.quiz-q{background:var(--ink);color:#fff;border-radius:12px;padding:1.3rem 1.5rem;margin-bottom:1rem}
+.qtype{font-size:12px;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.06em;margin-bottom:7px}
+.qtext{font-size:16px;line-height:1.65}
+.qword{font-family:'Playfair Display',serif;font-size:21px;color:#fff}
+.choices{display:flex;flex-direction:column;gap:9px;margin-bottom:1rem}
+.choice{padding:13px 16px;border:1px solid var(--border);border-radius:8px;background:var(--card);cursor:pointer;font-size:15px;text-align:left;font-family:'Source Sans 3',sans-serif;color:var(--ink);line-height:1.5;transition:border-color .15s,background .15s}
+.choice:hover{border-color:var(--accent);background:#d8e8f5}
+.choice.correct{background:#e8f5ee;border-color:var(--success);color:var(--success);cursor:default}
+.choice.wrong{background:#fdf0ee;border-color:var(--error);color:var(--error);cursor:default}
+.choice.disabled{cursor:default;pointer-events:none}
+.feedback{font-size:15px;padding:11px 15px;border-radius:8px;margin-bottom:1rem;display:none;line-height:1.6}
+.feedback.show{display:block}
+.feedback.correct{background:#e8f5ee;color:var(--success)}
+.feedback.wrong{background:#fdf0ee;color:var(--error)}
+.next-btn{width:100%;padding:12px;background:var(--ink);color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer;font-family:'Source Sans 3',sans-serif;display:none}
+.next-btn.show{display:block}
+.result-box{text-align:center;padding:2.5rem 2rem;background:var(--card);border-radius:14px;border:1px solid var(--border)}
+.score-big{font-size:64px;font-weight:700;color:var(--accent);font-family:'Playfair Display',serif}
+.result-box h2{font-size:26px;margin-bottom:6px}
+.result-box p{color:var(--muted);font-size:16px;margin:8px 0 1.5rem}
+.restart-btn{padding:12px 30px;background:var(--ink);color:#fff;border:none;border-radius:8px;font-size:16px;font-weight:600;cursor:pointer;font-family:'Source Sans 3',sans-serif}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="header">
+    <div class="header-icon">🔬</div>
+    <h1>Fluoridation Vocabulary</h1>
+    <p>20 words — with Vietnamese translations</p>
+  </div>
+  <div class="tabs">
+    <button class="tab active" id="tab-glossary" onclick="showTab('glossary')">📖 Glossary</button>
+    <button class="tab" id="tab-flashcards" onclick="showTab('flashcards')">🃏 Flashcards</button>
+    <button class="tab" id="tab-quiz" onclick="showTab('quiz')">✏️ Quiz</button>
+  </div>
+  <div id="glossary-tab"></div>
+  <div id="flashcards-tab" style="display:none"></div>
+  <div id="quiz-tab" style="display:none"></div>
+</div>
+
+<script>
+var WORDS = [
+  {
+    word:"fluoridation",pos:"noun",
+    def:"the process of adding fluoride to a public water supply in order to reduce tooth decay",
+    vi:"(n) Flo hoá nước — quá trình thêm fluoride vào nguồn nước công cộng để giảm sâu răng",
+    ex:"The debate over water fluoridation has continued for decades, dividing scientists and policymakers.",
+    quizSentences:[
+      "The town council voted on whether to introduce _____ of the local water supply following advice from health authorities.",
+      "Opponents of _____ argue that individuals should not have substances added to their drinking water without consent.",
+      "Studies comparing areas with and without _____ have shown measurable differences in rates of tooth decay."
+    ]
+  },
+  {
+    word:"concentration",pos:"noun",
+    def:"the amount of a substance dissolved in a given volume of liquid; also the act of focusing attention",
+    vi:"(n) Nồng độ / Sự tập trung — lượng chất hoà tan trong một thể tích chất lỏng nhất định",
+    ex:"The concentration of fluoride in drinking water must be carefully controlled to stay within safe limits.",
+    quizSentences:[
+      "The _____ of the chemical in the river sample exceeded the legally permitted threshold.",
+      "At low _____ levels, the substance is harmless, but higher doses can cause serious health problems.",
+      "Scientists measured the _____ of pollutants at several points along the waterway."
+    ]
+  },
+  {
+    word:"proponents",pos:"noun",
+    def:"people who argue in favour of or advocate for a particular idea, plan or course of action",
+    vi:"(n) Người ủng hộ — những người lập luận ủng hộ hoặc vận động cho một ý tưởng, kế hoạch cụ thể",
+    ex:"Proponents of fluoridation point to decades of data showing reductions in childhood tooth decay.",
+    quizSentences:[
+      "_____ of the scheme argued that the long-term economic benefits far outweighed the initial investment.",
+      "The bill was supported by _____ who believed it would significantly improve public health outcomes.",
+      "Despite strong opposition, _____ of the policy continued to advocate for its implementation."
+    ]
+  },
+  {
+    word:"infringement",pos:"noun",
+    def:"an action that breaks a rule, law or someone's rights; a violation of a right or freedom",
+    vi:"(n) Sự vi phạm — hành động phá vỡ quy tắc, luật pháp hoặc quyền của ai đó",
+    ex:"Critics of compulsory fluoridation describe it as an infringement of individual choice over what enters their body.",
+    quizSentences:[
+      "The court ruled that the new regulation constituted an _____ of citizens' right to privacy.",
+      "She filed a complaint alleging _____ of her intellectual property by a rival company.",
+      "The policy was challenged in court on the grounds that it represented an _____ of personal liberty."
+    ]
+  },
+  {
+    word:"compulsory",pos:"adj",
+    def:"required by law or a rule; that must be done; not optional",
+    vi:"(adj) Bắt buộc — được yêu cầu bởi luật pháp hoặc quy tắc; không phải tự nguyện",
+    ex:"Making fluoridation compulsory removes individual choice and has therefore attracted significant opposition.",
+    quizSentences:[
+      "Education is _____ for all children between the ages of five and sixteen in this country.",
+      "The new safety training was made _____ for all employees working in high-risk areas.",
+      "Opponents of _____ vaccination argue that it violates individuals' bodily autonomy."
+    ]
+  },
+  {
+    word:"hazardous",pos:"adj",
+    def:"dangerous or risky, especially to health or safety",
+    vi:"(adj) Nguy hiểm, độc hại — gây nguy hiểm hoặc rủi ro, đặc biệt đối với sức khoẻ hoặc an toàn",
+    ex:"Some opponents claim that fluoride at certain concentrations is hazardous to human health.",
+    quizSentences:[
+      "Workers handling _____ chemicals must wear appropriate protective clothing at all times.",
+      "The old factory site was found to contain _____ waste that required specialist removal.",
+      "Authorities closed the road after a lorry overturned, spilling _____ materials across the carriageway."
+    ]
+  },
+  {
+    word:"implications",pos:"noun",
+    def:"the possible effects or consequences of something; what is suggested or hinted at without being directly stated",
+    vi:"(n) Hàm ý / Tác động — những hậu quả hoặc ảnh hưởng có thể có; điều được gợi ý mà không nói thẳng",
+    ex:"The fluoridation debate has far-reaching implications for how democratic societies manage public health.",
+    quizSentences:[
+      "The scientists were careful to discuss the _____ of their findings before drawing firm conclusions.",
+      "The ruling had significant _____ for how future cases involving similar issues would be handled.",
+      "She asked the committee to consider the wider _____ of the proposed changes before voting."
+    ]
+  },
+  {
+    word:"sociological",pos:"adj",
+    def:"relating to the study of society, social behaviour and human social structures",
+    vi:"(adj) Xã hội học — liên quan đến nghiên cứu xã hội, hành vi xã hội và cấu trúc xã hội của con người",
+    ex:"The debate over fluoridation raises sociological questions about trust, authority and public health governance.",
+    quizSentences:[
+      "The research took a _____ approach, examining how social class influenced attitudes to healthcare.",
+      "She completed a _____ study of how urban communities respond to environmental health interventions.",
+      "The _____ factors behind vaccine hesitancy are as important to understand as the scientific ones."
+    ]
+  },
+  {
+    word:"objectively",pos:"adv",
+    def:"in a way that is not influenced by personal feelings or opinions; based on facts",
+    vi:"(adv) Khách quan — theo cách không bị ảnh hưởng bởi cảm xúc hoặc ý kiến cá nhân; dựa trên sự thật",
+    ex:"It is difficult to assess the fluoridation evidence objectively when the issue has become so politically charged.",
+    quizSentences:[
+      "Scientists are trained to evaluate evidence _____ rather than in a way that confirms their existing beliefs.",
+      "She tried to assess the situation _____, setting aside her personal feelings about those involved.",
+      "The report attempted to _____ measure the impact of the policy across different population groups."
+    ]
+  },
+  {
+    word:"negotiated",pos:"verb",
+    def:"reached an agreement through discussion and compromise; arranged or achieved something through bargaining",
+    vi:"(v) Đàm phán, thương lượng — đạt được thoả thuận qua thảo luận và nhượng bộ",
+    ex:"The terms of the water treatment policy were negotiated between health authorities and local government.",
+    quizSentences:[
+      "The two sides _____ a settlement that avoided the need for a lengthy and expensive court case.",
+      "She _____ a significant pay rise by presenting a detailed case based on her contributions to the team.",
+      "The peace deal was _____ over several months of intense diplomatic activity behind closed doors."
+    ]
+  },
+  {
+    word:"fragmented",pos:"adj",
+    def:"broken into small, disconnected parts; lacking unity or coherence",
+    vi:"(adj) Phân mảnh, rời rạc — bị chia thành các phần nhỏ, không liên kết; thiếu sự thống nhất",
+    ex:"The evidence on fluoridation is fragmented and interpreted very differently by those on opposing sides.",
+    quizSentences:[
+      "The organisation suffered from _____ communication between departments, leading to costly duplication of effort.",
+      "Public opinion on the issue was highly _____, with no clear consensus emerging from the surveys.",
+      "The _____ nature of the data made it difficult to draw firm conclusions about the long-term effects."
+    ]
+  },
+  {
+    word:"asserted",pos:"verb",
+    def:"stated something confidently and forcefully as true; claimed something firmly without necessarily proving it",
+    vi:"(v) Khẳng định mạnh mẽ — phát biểu điều gì đó một cách tự tin và quyết đoán là đúng",
+    ex:"Opponents of fluoridation asserted that the practice violated the principles of informed consent.",
+    quizSentences:[
+      "He _____ his innocence throughout the trial, maintaining his position under intense cross-examination.",
+      "The report _____ that existing regulations were insufficient to protect public health in the long term.",
+      "She _____ her right to a fair hearing and refused to be dismissed without a formal process."
+    ]
+  },
+  {
+    word:"comprehended",pos:"verb",
+    def:"understood something fully; grasped the meaning or significance of something",
+    vi:"(v) Hiểu đầy đủ — hiểu điều gì đó một cách hoàn toàn; nắm bắt được ý nghĩa của điều gì đó",
+    ex:"Many members of the public have not fully comprehended the complexity of the fluoride debate.",
+    quizSentences:[
+      "She barely _____ what had happened before the next wave of events overtook her.",
+      "The students _____ the basic principles quickly but struggled with more advanced applications.",
+      "He _____ the full implications of the decision only after several hours of reflection."
+    ]
+  },
+  {
+    word:"reinterpretation",pos:"noun",
+    def:"a new or different way of explaining or understanding something that was previously understood differently",
+    vi:"(n) Tái diễn giải — cách giải thích hoặc hiểu mới và khác về điều trước đây đã được hiểu theo cách khác",
+    ex:"The controversy over fluoridation involves a reinterpretation of data by groups with very different starting assumptions.",
+    quizSentences:[
+      "The historian's _____ of the events challenged the version that had been taught in schools for generations.",
+      "New archaeological evidence prompted a complete _____ of how the ancient settlement had functioned.",
+      "The legal ruling required a _____ of the contract that favoured the smaller company."
+    ]
+  },
+  {
+    word:"methodological",pos:"adj",
+    def:"relating to the methods used in research or study; concerning how something is investigated or carried out",
+    vi:"(adj) Về mặt phương pháp luận — liên quan đến các phương pháp được dùng trong nghiên cứu",
+    ex:"Critics of the pro-fluoridation studies pointed to serious methodological flaws that undermined the conclusions.",
+    quizSentences:[
+      "The review identified several _____ weaknesses in the original study that called its conclusions into question.",
+      "A _____ flaw in the experiment meant the results could not be reliably generalised to the wider population.",
+      "Peer reviewers raised _____ concerns about how the control group had been selected."
+    ]
+  },
+  {
+    word:"shortcomings",pos:"noun",
+    def:"faults or failures to meet a required standard; areas where something is inadequate or insufficient",
+    vi:"(n) Thiếu sót, hạn chế — lỗi hoặc thất bại trong việc đáp ứng tiêu chuẩn yêu cầu",
+    ex:"Both sides in the fluoridation debate have acknowledged the shortcomings in the available research.",
+    quizSentences:[
+      "The audit identified several _____ in the organisation's financial reporting procedures.",
+      "Despite its _____, the study represented the most comprehensive data available on the subject.",
+      "She was honest about her own _____ and committed to addressing them through further training."
+    ]
+  },
+  {
+    word:"uncertainty",pos:"noun",
+    def:"the state of not being sure about something; lack of certainty or clear information",
+    vi:"(n) Sự không chắc chắn — trạng thái không chắc chắn về điều gì đó; thiếu thông tin rõ ràng",
+    ex:"Scientific uncertainty about long-term effects has fuelled public debate about the safety of fluoridation.",
+    quizSentences:[
+      "There remains considerable _____ about the long-term economic consequences of the policy change.",
+      "The _____ surrounding the trial outcome was affecting the company's ability to plan for the future.",
+      "Scientists are trained to acknowledge _____ in their findings rather than overstating what the data shows."
+    ]
+  },
+  {
+    word:"dubious",pos:"adj",
+    def:"feeling doubt or suspicion about something; of questionable quality, honesty or value",
+    vi:"(adj) Đáng ngờ, khả nghi — cảm thấy nghi ngờ về điều gì đó; có chất lượng, sự trung thực hoặc giá trị đáng ngờ",
+    ex:"Some researchers have described the evidence supporting mass fluoridation as dubious and in need of reassessment.",
+    quizSentences:[
+      "She was _____ about the offer, suspecting there were hidden conditions she had not yet been told about.",
+      "The company's claims about its environmental credentials were regarded as _____ by independent auditors.",
+      "He had the _____ honour of being the only candidate to fail the assessment three times."
+    ]
+  },
+  {
+    word:"rationality",pos:"noun",
+    def:"the quality of being based on reason and logic rather than emotion or prejudice",
+    vi:"(n) Tính lý trí — đặc tính dựa trên lý trí và logic thay vì cảm xúc hoặc định kiến",
+    ex:"The fluoridation debate challenges assumptions about the rationality of public decision-making on health issues.",
+    quizSentences:[
+      "The philosopher argued that perfect _____ is impossible because all human decisions are influenced by emotion.",
+      "Economic models often assume a level of _____ in consumer behaviour that real-world data does not support.",
+      "She approached the conflict with _____, refusing to let personal grievances cloud her judgement."
+    ]
+  },
+  {
+    word:"incontrovertible",pos:"adj",
+    def:"impossible to deny or dispute; so clearly true that no argument against it is possible",
+    vi:"(adj) Không thể bác bỏ — không thể phủ nhận hoặc tranh cãi; rõ ràng đến mức không có lập luận nào chống lại được",
+    ex:"Supporters of fluoridation claim the evidence of its benefits is incontrovertible, though opponents strongly disagree.",
+    quizSentences:[
+      "The prosecution presented what it described as _____ evidence of the defendant's guilt.",
+      "Despite claims that the science was _____, new studies continued to raise questions about the methodology.",
+      "There is _____ proof that smoking causes lung cancer — this is not a matter of scientific debate."
+    ]
+  }
+];
+
+var currentTab='glossary', filterText='';
+var fcOrder=WORDS.map(function(_,i){return i;}), fcIndex=0, fcFlipped=false;
+var quizQs=[], qIndex=0, qScore=0, qAnswered=false;
+
+function pickRandom(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+function showTab(tab){
+  currentTab=tab;
+  ['glossary','flashcards','quiz'].forEach(function(t){
+    document.getElementById('tab-'+t).classList.toggle('active',t===tab);
+    document.getElementById(t+'-tab').style.display=t===tab?'block':'none';
+  });
+  if(tab==='glossary'){document.getElementById('glossary-tab').innerHTML='';filterText='';renderGlossary();}
+  else if(tab==='flashcards'){fcIndex=0;fcFlipped=false;renderFlashcard();}
+  else startQuiz();
+}
+
+function renderGlossary(){
+  var tab=document.getElementById('glossary-tab');
+  if(!document.getElementById('word-list-container')){
+    tab.innerHTML='<div class="search-bar"><input type="text" id="glossary-search" placeholder="Search words..." oninput="filterSearch(this.value)"></div><div id="word-list-container" class="word-list"></div>';
+  }
+  renderWordList();
+}
+
+function renderWordList(){
+  var f=filterText;
+  var list=WORDS.filter(function(w){return w.word.toLowerCase().indexOf(f)>-1||w.def.toLowerCase().indexOf(f)>-1||w.vi.toLowerCase().indexOf(f)>-1;});
+  var html='';
+  list.forEach(function(w,i){
+    var slug=encodeURIComponent(w.word.split(' ')[0].toLowerCase());
+    html+='<div class="word-entry" onclick="toggleEntry('+i+')">';
+    html+='<div class="word-header"><span class="word-title">'+w.word+'</span><span class="word-pos">'+w.pos+'</span></div>';
+    html+='<div class="word-body" id="entry-'+i+'">';
+    html+='<div class="definition">'+w.def+'</div>';
+    html+='<div class="vi-label">&#x1F1FB;&#x1F1F3; Ti&#7871;ng Vi&#7879;t</div>';
+    html+='<div class="vi-translation">'+w.vi+'</div>';
+    html+='<div class="example">&ldquo;'+w.ex+'&rdquo;</div>';
+    html+='<a class="ox-link" href="https://www.oxfordlearnersdictionaries.com/definition/english/'+slug+'" target="_blank">View in Oxford Learner\'s Dictionary &#8599;</a>';
+    html+='</div></div>';
+  });
+  var c=document.getElementById('word-list-container');
+  if(c) c.innerHTML=html;
+}
+
+function filterSearch(v){filterText=v.toLowerCase();renderWordList();}
+function toggleEntry(i){var el=document.getElementById('entry-'+i);if(el)el.classList.toggle('open');}
+
+function renderFlashcard(){
+  var w=WORDS[fcOrder[fcIndex]];
+  var html='<div class="fc-progress">'+(fcIndex+1)+' / '+WORDS.length+'</div>';
+  html+='<button class="shuffle-btn" onclick="shuffleFC()">&#x1F500; Shuffle</button>';
+  html+='<div class="fc-card" onclick="flipCard()">';
+  html+='<div class="fc-inner'+(fcFlipped?' flipped':'')+'" id="fcInner">';
+  html+='<div class="fc-face fc-front"><h2>'+w.word+'</h2><p>tap to reveal definition</p></div>';
+  html+='<div class="fc-face fc-back"><div class="pos">'+w.pos+'</div><div class="def">'+w.def+'</div><div class="vi">'+w.vi+'</div></div>';
+  html+='</div></div>';
+  html+='<div class="fc-nav"><button onclick="fcNav(-1)">&#8592; Prev</button><button class="primary" onclick="fcNav(1)">Next &#8594;</button></div>';
+  document.getElementById('flashcards-tab').innerHTML=html;
+}
+
+function flipCard(){fcFlipped=!fcFlipped;var el=document.getElementById('fcInner');if(el)el.classList.toggle('flipped',fcFlipped);}
+function fcNav(d){fcIndex=(fcIndex+d+WORDS.length)%WORDS.length;fcFlipped=false;renderFlashcard();}
+function shuffleFC(){
+  for(var i=fcOrder.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=fcOrder[i];fcOrder[i]=fcOrder[j];fcOrder[j]=t;}
+  fcIndex=0;fcFlipped=false;renderFlashcard();
+}
+
+function startQuiz(){quizQs=buildQuiz();qIndex=0;qScore=0;qAnswered=false;renderQuiz();}
+
+function buildQuiz(){
+  var pool=WORDS.slice().sort(function(){return Math.random()-0.5;}).slice(0,Math.min(15,WORDS.length));
+  var result=[];
+  for(var p=0;p<pool.length;p++){
+    var w=pool[p];
+    var type=Math.random()>.5?'def':'fill';
+    var wrongs=WORDS.filter(function(x){return x.word!==w.word;}).sort(function(){return Math.random()-0.5;}).slice(0,3);
+    if(type==='def'){
+      var opts=[{text:w.def,correct:true}];
+      for(var wi=0;wi<wrongs.length;wi++) opts.push({text:wrongs[wi].def,correct:false});
+      opts.sort(function(){return Math.random()-0.5;});
+      result.push({type:'def',word:w.word,opts:opts,explanation:'"'+w.word+'": '+w.def});
+    } else {
+      var sentence=pickRandom(w.quizSentences);
+      var opts2=[{text:w.word,correct:true}];
+      for(var wi2=0;wi2<wrongs.length;wi2++) opts2.push({text:wrongs[wi2].word,correct:false});
+      opts2.sort(function(){return Math.random()-0.5;});
+      result.push({type:'fill',word:w.word,sentence:sentence,opts:opts2,explanation:'"'+w.word+'": '+w.def});
+    }
+  }
+  return result;
+}
+
+function renderQuiz(){
+  var tab=document.getElementById('quiz-tab');
+  if(qIndex>=quizQs.length){
+    var pct=Math.round(qScore/quizQs.length*100);
+    var msg=pct>=80?'Excellent! You know these words well.':pct>=60?'Good effort! Review the ones you missed.':'Keep studying — try the flashcards and come back!';
+    tab.innerHTML='<div class="result-box"><div class="score-big">'+qScore+'/'+quizQs.length+'</div><h2>Quiz complete!</h2><p>'+msg+'</p><button class="restart-btn" onclick="startQuiz()">Try again</button></div>';
+    return;
+  }
+  var q=quizQs[qIndex];
+  var prog=(qIndex/quizQs.length*100).toFixed(0);
+  var questionText=q.type==='def'
+    ?'What does <span class="qword">'+q.word+'</span> mean?'
+    :'Choose the word that best completes the sentence:<br><br><em>&ldquo;'+q.sentence+'&rdquo;</em>';
+  var choicesHTML='';
+  for(var i=0;i<q.opts.length;i++) choicesHTML+='<button class="choice" id="choice-'+i+'" onclick="answerQuiz('+i+')">'+q.opts[i].text+'</button>';
+  tab.innerHTML=
+    '<div class="quiz-meta"><span>Score: '+qScore+' / '+quizQs.length+'</span><span>Q'+(qIndex+1)+' of '+quizQs.length+'</span></div>'+
+    '<div class="progress-bar"><div class="progress-fill" style="width:'+prog+'%"></div></div>'+
+    '<div class="quiz-q"><div class="qtype">'+(q.type==='def'?'Choose the correct definition':'Fill in the blank')+'</div><div class="qtext">'+questionText+'</div></div>'+
+    '<div class="choices">'+choicesHTML+'</div>'+
+    '<div class="feedback" id="feedback"></div>'+
+    '<button class="next-btn" id="nextBtn" onclick="nextQuestion()">Next question &#8594;</button>';
+}
+
+function answerQuiz(i){
+  if(qAnswered) return;
+  qAnswered=true;
+  var q=quizQs[qIndex];
+  for(var idx=0;idx<q.opts.length;idx++){
+    var btn=document.getElementById('choice-'+idx);
+    if(btn){btn.classList.add('disabled');if(q.opts[idx].correct)btn.classList.add('correct');}
+  }
+  var fb=document.getElementById('feedback'),nb=document.getElementById('nextBtn');
+  if(q.opts[i].correct){
+    qScore++;
+    if(fb){fb.textContent='\u2713 Correct! '+q.explanation;fb.className='feedback correct show';}
+  } else {
+    var chosen=document.getElementById('choice-'+i);
+    if(chosen) chosen.classList.add('wrong');
+    if(fb){fb.textContent='\u2717 Not quite. '+q.explanation;fb.className='feedback wrong show';}
+  }
+  if(nb) nb.classList.add('show');
+  qIndex++;
+}
+
+function nextQuestion(){qAnswered=false;renderQuiz();}
+renderGlossary();
+</script>
+</body>
+</html>
